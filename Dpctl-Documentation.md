@@ -79,29 +79,31 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
 
 table-mod  stats-table
 
-### Group 
+### Group commands
 
 stats-group
 group-mod
-stats-group-desc 
+stats-group-desc
+group features 
 
-### Meter 
+### Meter commands 
 
 meter-config
 stats-meter
 meter-mod
+meter-features
 
-### Port
+### Port commands
 
 stats-port
 port-mod
 
-### Queue
+### Queue commands
 
 queue-get-config
 stats-queue
 
-### Flow
+### Flow commands
 
 stats-flow
 stats-aggr
