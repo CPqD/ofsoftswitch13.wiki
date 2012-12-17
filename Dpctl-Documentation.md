@@ -149,9 +149,54 @@ meter-features
 
 ### Port commands
 
-stats-port
-port-mod
-port-desc
+Dpctl have commands to get port statistics, port description and to modify the port behavior.
+
+#### port-desc
+
+This command sends a message requesting the ports description, with the current configurations.
+
+**Usage Example**
+
+The example gets information from all switch ports, where the **_no_** is the port index, _**name**_ is the interface name, **_config_** is a bitmap of OFPPC_* flags, the **_state_** field is a bitmap of OFPPS_*, _**curr**_ shows a bitmap of current port features, _**adv**_ and **_supp_** are information about features being advertised and supported, _**peer**_ is the features advertised by peers, and **_curr_spd_** and **_max_spd_** are the port current and max birate in kbps.  
+
+    dpctl unix:/tmp/ofd port-desc
+
+    SENDING:
+    stat_req{type="port-desc", flags="0x0"}
+
+    RECEIVED:
+    stat_repl{type="port-desc", flags="0x0"{no="1", hw_addr="b2:bc:ac:8d:b4:a5", name="veth0", config="0x0", state="0x0", curr="0x840", adv="0x0", supp="0x0", peer="0x0", curr_spd="10485760kbps", max_spd="0kbps"}, {no="2", hw_addr="a2:27:7f:16:bf:1a", name="veth2", config="0x0", state="0x0", curr="0x840", adv="0x0", supp="0x0", peer="0x0", curr_spd="10485760kbps", max_spd="0kbps"}, {no="3", hw_addr="62:bf:72:3c:98:a7", name="veth4", config="0x0", state="0x0", curr="0x840", adv="0x0", supp="0x0", peer="0x0", curr_spd="10485760kbps", max_spd="0kbps"}, {no="4", hw_addr="52:1b:5d:5d:af:6c", name="veth6", config="0x0", state="0x0", curr="0x840", adv="0x0", supp="0x0", peer="0x0", curr_spd="10485760kbps", max_spd="0kbps"}, {no="local", hw_addr="26:27:e3:71:ae:00", name="tap:", config="0x0", state="0x0", curr="0x802", adv="0x0", supp="0x0", peer="0x0", curr_spd="10240kbps", max_spd="0kbps"}}}
+
+#### port-mod
+
+Port mod allows the user to modify the port configuration.
+
+**Usage Example**
+
+The example changes the port behavior to no generate a packet-in message on a table miss.
+
+    dpctl unix:/var/run/s1.sock port-mod port=1,addr=b2:bc:ac:8d:b4:a5,conf=0x64,mask=0xffffffff
+
+    SENDING:
+    port_mod{port="1", hwaddr="b2:bc:ac:8d:b4:a5", config="0x00000064", mask="0xffffffff", adv="0x0"}
+
+    OK.
+
+#### stats-port
+
+The command is utilized to show port statistics.
+
+**Usage Example**
+
+The example query the switch for port 1 statistics.
+
+    dpctl unix:/tmp/ofd stats-port 1
+
+    SENDING:
+    stat_req{type="port", flags="0x0", port="1"}
+
+    RECEIVED:
+    stat_repl{type="port", flags="0x0", stats=[{port="1", rx_pkt="64", tx_pkt="0", rx_bytes="10356", tx_bytes="0", rx_drops="0", tx_drops="0", rx_errs="0", tx_errs="0", rx_frm="0", rx_over="0", rx_crc="0", coll="0"}]}
 
 ### Queue commands
 
@@ -160,7 +205,7 @@ stats-queue
 
 ### Flow commands
 
-Flow related commands, probably, will be the most utilized and are the most variable one due to the diversity of possible match fields, instructions and actions. In this page we will show only basic examples of . For a more complete list please visit the Flow-mod page in the wiki. 
+Flow related commands, probably, will be the most utilized and are the most variable one due to the diversity of possible match fields, instructions and actions. In this page we will show only basic examples of . For a more complete list please visit the [Flow-mod page](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases) in the wiki. 
 
 #### flow-mod
 
