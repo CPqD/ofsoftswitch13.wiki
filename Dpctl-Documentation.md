@@ -17,14 +17,13 @@ The SWITCH argument should use one of the following active OpenFlow connection m
 * [Features](#Features)
 * [Get-config and set-config](#Config)
 * [Status description](#Desc)
-* [Table status and table configuration](#Table)
+* [Table status](#Table)
 * [Group Commands](#Group)
 * [Meter Commands](#Meter)
 * [Port Commands](#Port)
 * [Flow mod Commands](#Flow)
 
 ***
-
 
     dpctl -h 
 
@@ -91,9 +90,19 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
     Reference Userspace Switch Datapath"}
 
 <a name='Table' /> 
-### Table status and table configuration
+### Table status
 
-table-mod  stats-table
+#### stats-table
+
+**Usage Example**
+
+    dpctl unix:/tmp/ofd stats-table
+
+    SENDING:
+    stat_req{type="table", flags="0x0"}
+
+    RECEIVED:
+    stat_repl{type="table", flags="0x0", stats=[{table="0", active="0", lookup="305", match="0", {table="1", active="0", lookup="0", match="0", {table="2", active="0", lookup="0", match="0", {table="3", active="0", lookup="0", match="0", {table="4", active="0", lookup="0", match="0", {table="5", active="0", lookup="0", match="0", {table="6", active="0", lookup="0", match="0", {table="7", active="0", lookup="0", match="0", {table="8", active="0", lookup="0", match="0", {table="9", active="0", lookup="0", match="0", {table="10", active="0", lookup="0", match="0", {table="11", active="0", lookup="0", match="0", {table="12", active="0", lookup="0", match="0", {table="13", active="0", lookup="0", match="0", {table="14", active="0", lookup="0", match="0", {table="15", active="0", lookup="0", match="0", {table="16", active="0", lookup="0", match="0", {table="17", active="0", lookup="0", match="0", {table="18", active="0", lookup="0", match="0", {table="19", active="0", lookup="0", match="0", {table="20", active="0", lookup="0", match="0", {table="21", active="0", lookup="0", match="0", {table="22", active="0", lookup="0", match="0", {table="23", active="0", lookup="0", match="0", {table="24", active="0", lookup="0", match="0", {table="25", active="0", lookup="0", match="0", {table="26", active="0", lookup="0", match="0", {table="27", active="0", lookup="0", match="0", {table="28", active="0", lookup="0", match="0", {table="29", active="0", lookup="0", match="0", {table="30", active="0", lookup="0", match="0", {table="31", active="0", lookup="0", match="0", {table="32", active="0", lookup="0", match="0", {table="33", active="0", lookup="0", match="0", {table="34", active="0", lookup="0", match="0", {table="35", active="0", lookup="0", match="0", {table="36", active="0", lookup="0", match="0", {table="37", active="0", lookup="0", match="0", {table="38", active="0", lookup="0", match="0", {table="39", active="0", lookup="0", match="0", {table="40", active="0", lookup="0", match="0", {table="41", active="0", lookup="0", match="0", {table="42", active="0", lookup="0", match="0", {table="43", active="0", lookup="0", match="0", {table="44", active="0", lookup="0", match="0", {table="45", active="0", lookup="0", match="0", {table="46", active="0", lookup="0", match="0", {table="47", active="0", lookup="0", match="0", {table="48", active="0", lookup="0", match="0", {table="49", active="0", lookup="0", match="0", {table="50", active="0", lookup="0", match="0", {table="51", active="0", lookup="0", match="0", {table="52", active="0", lookup="0", match="0", {table="53", active="0", lookup="0", match="0", {table="54", active="0", lookup="0", match="0", {table="55", active="0", lookup="0", match="0", {table="56", active="0", lookup="0", match="0", {table="57", active="0", lookup="0", match="0", {table="58", active="0", lookup="0", match="0", {table="59", active="0", lookup="0", match="0", {table="60", active="0", lookup="0", match="0", {table="61", active="0", lookup="0", match="0", {table="62", active="0", lookup="0", match="0", {table="63", active="0", lookup="0", match="0"]}
 
 <a name='Group' />
 ### Group commands
@@ -159,10 +168,56 @@ The stats-group command is utilized to get group entries statistics.
 <a name='Meter' />
 ### Meter commands 
 
-meter-config
-stats-meter
-meter-mod
-meter-features
+#### meter-mod
+
+The meter-mod command is utilized to add, modify or delete meter entries from the meter table.
+
+**Usage Example**
+
+The example shows the addition of a meter to limit the packet rate, in Kbps, at the rate of 10Mbps.
+
+    dpctl unix:/var/run/s1.sock meter-mod cmd=add,flags=1,meter=3 drop:rate=10000
+
+    SENDING:
+    meter_mod{cmd="add", flags="0x1"", meter_id="3"", bands=[{type = drop, rate="10000", burst_size="0"}]}
+ 
+    OK.
+
+#### meter-config
+
+**Usage Example**
+
+    dpctl unix:/var/run/s1.sock meter-config
+
+    SENDING:
+    stat_req{type="mconf", flags="0x0"{meter_id= ffffffff"}
+
+    RECEIVED:
+stat_repl{type="mconf", flags="0x0", stats=[{meter= 3"", flags="1", bands=[{type = drop, rate="10000", burst_size="0"}]}]}
+
+#### stats-meter
+
+**Usage Example**
+
+    dpctl unix:/var/run/s1.sock stats-meter
+
+    SENDING:
+    stat_req{type="mstats", flags="0x0"{meter_id= ffffffff"}
+
+    RECEIVED:
+    stat_repl{type="mstats", flags="0x0", stats=[{meter= 3"", flow_cnt="0", pkt_in_cnt="0", byte_in_cnt="0"duration_sec="0", duration_nsec="0", bands=[{pkt_band_cnt="0", byte_band_cnt="0"}]}]}
+
+####meter-features
+
+**Usage Example**
+
+    dpctl unix:/var/run/s1.sock meter-features
+
+    SENDING:
+    stat_req{type="mfeat", flags="0x0"}
+
+    RECEIVED:
+    stat_repl{type="mfeat", flags="0x0"{max_meter="256", band_types="1",capabilities ="d", max_bands = 16 , max_color = 8}}
 
 <a name='Port' />
 ### Port commands
