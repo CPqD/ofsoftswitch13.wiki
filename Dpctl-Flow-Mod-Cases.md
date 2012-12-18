@@ -3,7 +3,7 @@
 * [Match Fields List](#Match)
 * [Instructions List](#Instructions)
 * [Actions List](#Actions) 
-* [Flow] 
+* [Flow mod Cases] (#Mod) 
 
 Flow-mod is the most variable command of dpctl. The number of match fields, instructions and actions, always raise doubts on how to add some specific flow. So this page aims to be a reference for people starting to get used with the wide range of possibilities that flow mod brings. 
 
@@ -86,3 +86,93 @@ group        | Apply group entry
 nw_ttl       | Set IP TTL
 nw_dec       | Decrement IP TTL
 set_field    | Set one packet field
+
+<a name='Mod' />
+## Flow Mod Cases
+
+* [Inport](#inport)
+* [Ethernet header](#ethernet) 
+* [Vlan](#vlan)
+
+The simplest flow mod is the one which matches all fields. To create this flow just omit the match fields.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0  apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none",       
+    port="any", group="any", flags="0x0", match=oxm{all match}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
+
+<a name='inport' />
+#### Inport
+
+Inport is one of the most common fields to match. In our example we will see how easy is to establish connection between two hosts attached to the ports 1 and 2.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=1  apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none",     port="any", group="any", flags="0x0", match=oxm{in_port="1"}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=2  apply:output=1
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none",    port="any", group="any", flags="0x0", match=oxm{in_port="2"}, insts=[apply{acts=[out{port="1"}]}]}
+
+    OK.
+
+After the addition of these flows, packets should be forwarded in both ways. Pretty easy.  
+
+<a name='ethernet' />
+#### Ethernet header
+
+The fields to match in the Ethernet header are the source and destination MAC and the Ethernet type. The Ethernet type is should be a very common field, as it is a pre-requisite for upper layer fields.
+
+In the first example, we will install flows that usually installed by a learning switch application.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=1,eth_dst=00:00:00:00:00:01  apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none",    port="any", group="any", flags="0x0", match=oxm{in_port="1",eth_src=00:00:00:00:00:01, eth_dst="00:00:00:00:00:01"}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=2,eth_dst=00:00:00:00:00:01  apply:output=1
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{in_port="2",eth_src=00:00:00:00:00:02, eth_dst="00:00:00:00:00:01"}, insts=[apply{acts=[out{port="1"}]}]}
+
+    OK.
+
+In our second example, we will install a flow that will forward only IPv4 packets between two hosts, adding the ethernet type 0x800 to the match fields of our previous example.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=2,eth_type=0x800,eth_src=00:00:00:00:00:02,eth_dst=00:00:00:00:00:01  apply:output=1
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="00:00:00:00:00:01", in_port="2", eth_src="00:00:00:00:00:02", eth_type="0x800"}, insts=[apply{acts=[out{port="1"}]}]}
+
+    OK.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=1,eth_type=0x800,eth_src=00:00:00:00:00:01,eth_dst=00:00:00:00:00:02  apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="00:00:00:00:00:02", in_port="1", eth_src="00:00:00:00:00:01", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]} 
+
+    OK.
+<a name='vlan' />
+#### Vlan
+
+match push pop 
+
+#### IPv4
+output, dec ttl, set ttl
+
+#### IPv6 
+
+#### MPLS
+
+match on label, push, pop, set ttl, dec ttl
+
+####
