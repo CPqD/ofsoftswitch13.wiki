@@ -161,10 +161,46 @@ In our second example, we will install a flow that will forward only IPv4 packet
     flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="00:00:00:00:00:02", in_port="1", eth_src="00:00:00:00:00:01", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]} 
 
     OK.
+
+The ethernet source and destination address fields can be masked. In the example, a flow is installed to match the inport, the ethernet types just like we saw before. In addition an ethernet destination mask is specified. The flow will match packets from the port 1, with IPv4 as the ethernet type and with the destination MAC starting with 10.  
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0    in_port=1,eth_type=0x800,eth_dst=10:11:22:33:45:55/ff:00:00:00:00:00  apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="10:11:22:33:45:55", eth_dst_mask="ff:00:00:00:00:00", in_port="1", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]}
+
 <a name='vlan' />
 #### Vlan
 
-match push pop 
+OpenFlow specifies two match field for Vlans, the vlan id and vlan priority. 
+The first example shows how to match on Vlan fields.
+
+    unix:/tmp/ofd flow-mod cmd=add,table=0 vlan_vid=12,vlan_pcp=7  apply:output=2
+
+    SENDING:
+   flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{vlan_vid="12", vlan_pcp="7"}, insts=[apply{acts=[out{port="2"}]}]} 
+
+    OK
+
+With push and pop actions it's possible to tag and untag packets going through the switch. In our next example we will look how these actions work.
+
+The first example pushes a vlan tag and sets the vlan id. An action that pushes a tag should have a set field action on the sequence, to set the tag identifier.  
+ 
+    unix:/tmp/ofd flow-mod cmd=add,table=0 in_port=1,eth_dst=00:00:00:00:00:01  apply:push_vlan=0x8100,set_field=vlan_vid:110,output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{in_port="1", eth_dst="00:00:00:00:00:01"}, insts=[apply{acts=[vlan_psh{eth="0x8100"}, set_field{field:vlan_vid="110"}, out{port="2"}]}]}
+
+    OK.
+
+The second example install a flow to pop the tag pushed in the example above.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 vlan_vid=110  apply:pop_vlan,output=3
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{vlan_vid="110"}, insts=[apply{acts=[vlan_pop, out{port="3"}]}]}
+
+    OK.
 
 #### IPv4
 output, dec ttl, set ttl
