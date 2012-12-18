@@ -14,10 +14,23 @@ The SWITCH argument should use one of the following active OpenFlow connection m
 
 ## Dpctl Commands
 
+* [Features](#Features)
+* [Get-config and set-config](#Config)
+* [Status description](#Desc)
+* [Table status and table configuration](#Table)
+* [Group Commands](#Group)
+* [Meter Commands](#Meter)
+* [Port Commands](#Port)
+* [Flow mod Commands](#Flow)
+
+***
+
+
     dpctl -h 
 
 The command above shows the available dpctl but some doubts may appear on how to use some of them. So lets's have a closer look at all commands with usage examples.
 
+<a name='Features' />
 ### Features 
 Dpctl sends a features request message to the switch, which answers with a features reply.
 
@@ -30,6 +43,7 @@ The reply message should look like this.
     feat_repl{dpid="0x000002d5e8cde975", buffs="256", tabs="64", aux_id="0", caps="0x4f"]}
 Where **_dpid_** is the datapath identification, **_buffs_** is the number of packets the switch can buffer, **_tabs_** is the number of flow_tables, **_aux_id_** refers to the auxiliary connection id and **_caps_** is the value of the switch capabilities bitmask.
 
+<a name='Config' />
 ### Get-config and set-config
 Dpctl can query and set switch configuration parameters.
 
@@ -61,6 +75,7 @@ Now we query again to check the changes
     RECEIVED:
     conf_repl{conf={flags="0x1", mlen="512"}}
 
+<a name='Desc' />
 ### Status description
 Query description of switch hardware and software, where **_mfr_** is the manufacturer description, **_hw_** is the hardware description, **_sw_** is the software description, **_sn_** is the serial number and, **_dp_** refers to the datapath description. 
 
@@ -74,11 +89,13 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
     stat_repl{type="desc", flags="0x0", mfr="Stanford University, Ericsson Research and CPqD Research",
     hw="OpenFlow 1.3 Reference Userspace Switch", sw="Dec 14 2012 09:52:06", sn="1", dp="OpenFlow 1.3  
     Reference Userspace Switch Datapath"}
- 
+
+<a name='Table' /> 
 ### Table status and table configuration
 
 table-mod  stats-table
 
+<a name='Group' />
 ### Group commands
 
 These commands can be used to query for status, description, features and modification of the group table.
@@ -139,7 +156,7 @@ The stats-group command is utilized to get group entries statistics.
     RECEIVED:
     stat_repl{type="grp_features", flags="0x0", types="3", capabilities="1 [all: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, sel: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, ind: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, ff: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/}
 
-
+<a name='Meter' />
 ### Meter commands 
 
 meter-config
@@ -147,6 +164,7 @@ stats-meter
 meter-mod
 meter-features
 
+<a name='Port' />
 ### Port commands
 
 Dpctl have commands to get port statistics, port description and to modify the port behavior.
@@ -198,11 +216,7 @@ The example query the switch for port 1 statistics.
     RECEIVED:
     stat_repl{type="port", flags="0x0", stats=[{port="1", rx_pkt="64", tx_pkt="0", rx_bytes="10356", tx_bytes="0", rx_drops="0", tx_drops="0", rx_errs="0", tx_errs="0", rx_frm="0", rx_over="0", rx_crc="0", coll="0"}]}
 
-### Queue commands
-
-queue-get-config
-stats-queue
-
+<a name='Flow' />
 ### Flow commands
 
 Flow related commands, probably, will be the most utilized and are the most variable one due to the diversity of possible match fields, instructions and actions. In this page we will show only basic examples of . For a more complete list please visit the [Flow-mod page](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases) in the wiki. 
