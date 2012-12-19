@@ -95,7 +95,10 @@ set_field    | Set one packet field
 * [VLAN](#vlan)
 * [MPLS](#mpls)
 * [PBB](#pbb)
+* [ARP](#arp)
 * [IPv4 header](#ipv4)
+* [IPv6 header](#ipv6)
+* [UDP and TCP](#transport)
 
 The simplest flow mod is the one which matches all fields. To create this flow just omit the match fields.
 
@@ -238,10 +241,28 @@ In the last example, a flow with a pop mpls label action is installed.
 <a name='pbb' />
 #### PBB
 
+OpenFlow 1.3 allows flows to match the service identifier (I-SID) of the first PBB tag. In our example, we will show how to match this field and how to create a PBB packet with the I-TAG and the B-TAG, which are inserted using the push_pbb action and push_vlan action, with the ethernet type equals to 0x88A8. 
 
+    dpctl unix:/tmp/ofd flow-mod table=0,cmd=add in_port=1  apply:push_pbb=0x0x88E7,set_field=pbb_isid:34,push_vlan=0x88A8,set_field=vlan_vid:12,output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{in_port="1"}, insts=[apply{acts=[pbb_psh{eth="0x88e7"}, set_field{field:pbb_isid="34"}, vlan_psh{eth="0x88A8"}, set_field{field:vlan_vid="12"}, out{port="2"}]}]}
+
+    OK.
 
 <a name='arp' />
 #### ARP
+
+OpenFlow supports ARP source and target IP addresses, the source and target ethernet addresses and the Opcode.
+
+In the example, the flow have all ARP possible fields.
+
+    dpctl unix:/tmp/ofd flow-mod table=0,cmd=add    eth_type=0x806,arp_sha=00:00:00:00:00:01,arp_tha=00:00:00:00:00:02,arp_spa=192.168.0.1,arp_tpa=192.168.0.2,arp_op=1 apply:output=3
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{arp_op="0x1", arp_sha="192.168.0.1", arp_tpa="192.168.0.2", eth_type="0x806", }, insts=[apply{acts=[out{port="3"}]}]}
+
+    OK.
 
 <a name='ipv4' />
 #### IPv4 header
@@ -250,16 +271,17 @@ There are five fields to match in the IPv4 header. Beyond the source and destina
 
 Our first example shows a flow with IP source and destination addresses. The destination is masked by the network mask /24, which means we want to match only in the first eight bytes of the address. The actions will decrease the ip ttl and output the packet to the port 3.
 
-dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 eth_type=0x800,ip_src=192.168.0.1,ip_dst=172.40.56.101/24 apply:nw_dec,output=3
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 eth_type=0x800,ip_src=192.168.0.1,ip_dst=172.40.56.101/24 apply:nw_dec,output=3
 
-SENDING:
-flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{ipv4_src="192.168.0.1", ipv4_dst="172.40.56.101", ipv4_dst_mask="255.255.255.0", eth_type="0x800"}, insts=[apply{acts=[nw_dec, out{port="3"}]}]}
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{ipv4_src="192.168.0.1", ipv4_dst="172.40.56.101", ipv4_dst_mask="255.255.255.0", eth_type="0x800"}, insts=[apply{acts=[nw_dec, out{port="3"}]}]}
 
-OK.
+    OK.
 
+<a name='ipv6' />
 #### IPv6 header
 
-OpenFlow 1.2 brought IPv6 to the light with the possibility to match the source and destination addresses and the flow label. Also, ICMPv6 and the Neighbor Discovery Protocols were added to the specification, and will be covered in the next topics. 
+OpenFlow 1.2 brought IPv6 to the light with the possibility to match the source and destination addresses and the flow label. Also, ICMPv6 and the Neighbor Discovery Protocols were added to the specification, and will be covered in next topics. 
 
 The example shows a flow with IPv6 source and destination addresses. The destination address has network mask /48.
 
@@ -273,9 +295,22 @@ The example shows a flow with IPv6 source and destination addresses. The destina
 <a name='transport' />
 #### UDP and TCP
 
-<a name='icmp' />
-#### ICMPv4 and ICMPv6
+OpenFlow supports UDP and TCP source and destination ports. Due to the similarity of flows containing these fields, we are covering both in just one topic.
 
+To install a rule with UDP source and destination,you should have the field ip_proto equals to 17.
 
+    dpctl unix:/tmp/ofd flow-mod table=0,cmd=add eth_type=0x800,ip_proto=17,udp_src=36,udp_dst=1200 apply:output=2
 
-####
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{udp_src="36", ip_proto="17", udp_dst="1200", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
+
+Similarly to UDP, TCP rules need a ip proto field with a value of 6.
+
+    dpctl unix:/tmp/ofd flow-mod table=0,cmd=add eth_type=0x800,ip_proto=6,tcp_src=36,tcp_dst=1200 apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{tcp_src="36", ip_proto="6", tcp_dst="1200", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
