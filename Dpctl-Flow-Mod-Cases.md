@@ -92,7 +92,10 @@ set_field    | Set one packet field
 
 * [Inport](#inport)
 * [Ethernet header](#ethernet) 
-* [Vlan](#vlan)
+* [VLAN](#vlan)
+* [MPLS](#mpls)
+* [PBB](#pbb)
+* [IPv4 header](#ipv4)
 
 The simplest flow mod is the one which matches all fields. To create this flow just omit the match fields.
 
@@ -170,7 +173,7 @@ The ethernet source and destination address fields can be masked. In the example
     flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="10:11:22:33:45:55", eth_dst_mask="ff:00:00:00:00:00", in_port="1", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]}
 
 <a name='vlan' />
-#### Vlan
+#### VLAN
 
 OpenFlow specifies two match field for Vlans, the vlan id and vlan priority. 
 The first example shows how to match on Vlan fields.
@@ -202,13 +205,49 @@ The second example install a flow to pop the tag pushed in the example above.
 
     OK.
 
-#### IPv4
+<a name='mpls' />
+#### MPLS
+
+Dpctl can install flows with the MPLS label and TC fields. The first examples shows a flow with both field in the match. To match MPLS fields the ethertype should be present with a value of 0x8847 or 0x8848, if that field is not present the switch returns a bad pre-requisite error. 
+
+     dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 eth_type=0x8847,mpls_label=17,mpls_tc=3 apply:output=2
+
+     SENDING:
+     flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{mpls_label="17", mpls_tc="3", eth_type="0x8847"}, insts=[apply{acts=[out{port="2"}]}]}
+
+    OK.
+
+Similar to VLAN, mpls tags can be pushed and popped from the packet using actions. The second example shows a flow with a push action. Again, a set_field action is needed to set the MPLS label, because the action don't do it.
+
+    dpctl unix:/tmp/ofd flow-mod  cmd=add,table=0 eth_type=0x8847  apply:push_mpls=0x8847,set_field=mpls_label:12,output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_type="0x8847"}, insts=[apply{acts=[mpls_psh{eth="0x8847"}, set_field{field:mpls_label="12"}, out{port="2"}]}]}
+
+    OK.
+
+In the last example, a flow with a pop mpls label action is installed.
+
+    dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 eth_type=0x8847,mpls_label=12 apply:pop_mpls=0x8847,output=1
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{mpls_label="12", eth_type="0x8847"}, insts=[apply{acts=[mpls_pop{eth="0x8847"}, out{port="1"}]}]}
+
+    OK. 
+
+<a name='pbb' />
+#### PBB
+
+match on label, push, pop, set ttl, dec ttl
+
+<a name='ipv4' />
+#### IPv4 header
+
+The field
 output, dec ttl, set ttl
 
 #### IPv6 
 
-#### MPLS
 
-match on label, push, pop, set ttl, dec ttl
 
 ####
