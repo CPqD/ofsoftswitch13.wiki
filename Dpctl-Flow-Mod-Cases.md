@@ -238,15 +238,43 @@ In the last example, a flow with a pop mpls label action is installed.
 <a name='pbb' />
 #### PBB
 
-match on label, push, pop, set ttl, dec ttl
+
+
+<a name='arp' />
+#### ARP
 
 <a name='ipv4' />
 #### IPv4 header
 
-The field
-output, dec ttl, set ttl
+There are five fields to match in the IPv4 header. Beyond the source and destination address it's possible to match the ip proto and the ecn and dscp fields which belongs to the IP TOS. The pre-requisite to match is the ethernet type equals to 0x800.
 
-#### IPv6 
+Our first example shows a flow with IP source and destination addresses. The destination is masked by the network mask /24, which means we want to match only in the first eight bytes of the address. The actions will decrease the ip ttl and output the packet to the port 3.
+
+dpctl unix:/tmp/ofd flow-mod cmd=add,table=0 eth_type=0x800,ip_src=192.168.0.1,ip_dst=172.40.56.101/24 apply:nw_dec,output=3
+
+SENDING:
+flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{ipv4_src="192.168.0.1", ipv4_dst="172.40.56.101", ipv4_dst_mask="255.255.255.0", eth_type="0x800"}, insts=[apply{acts=[nw_dec, out{port="3"}]}]}
+
+OK.
+
+#### IPv6 header
+
+OpenFlow 1.2 brought IPv6 to the light with the possibility to match the source and destination addresses and the flow label. Also, ICMPv6 and the Neighbor Discovery Protocols were added to the specification, and will be covered in the next topics. 
+
+The example shows a flow with IPv6 source and destination addresses. The destination address has network mask /48.
+
+    dpctl unix:/tmp/ofd flow-mod table=0,cmd=add    eth_type=0x86dd,ipv6_src=2001:0db8:85a3:0042:0000:8a2e:0370:7334,ipv6_dst=2001:0002:6c::430/48 apply:output=2
+
+    SENDING:
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{nw_dst_ipv6="2001:2:6c::430", nw_dst_ipv6_mask="ffff:ffff:ffff::", eth_type="0x86dd", nw_src_ipv6="2001:db8:85a3:42:0:8a2e:370:7334"}, insts=[apply{acts=[out{port="2"}]}]}
+
+   OK.
+
+<a name='transport' />
+#### UDP and TCP
+
+<a name='icmp' />
+#### ICMPv4 and ICMPv6
 
 
 
