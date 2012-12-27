@@ -184,7 +184,7 @@ The first example shows how to match on Vlan fields.
     unix:/tmp/ofd flow-mod cmd=add,table=0 vlan_vid=12,vlan_pcp=7  apply:output=2
 
     SENDING:
-   flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{vlan_vid="12", vlan_pcp="7"}, insts=[apply{acts=[out{port="2"}]}]} 
+    flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{vlan_vid="12", vlan_pcp="7"}, insts=[apply{acts=[out{port="2"}]}]} 
 
     OK
 
@@ -265,8 +265,6 @@ In the example, the flow have all ARP possible fields.
     OK.
 
 
-    OK.
-
 <a name='ipv4' />
 #### IPv4 header
 
@@ -293,7 +291,7 @@ The example shows a flow with IPv6 source and destination addresses. The destina
     SENDING:
     flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{nw_dst_ipv6="2001:2:6c::430", nw_dst_ipv6_mask="ffff:ffff:ffff::", eth_type="0x86dd", nw_src_ipv6="2001:db8:85a3:42:0:8a2e:370:7334"}, insts=[apply{acts=[out{port="2"}]}]}
 
-   OK.
+    OK.
 
 <a name='transport' />
 #### UDP and TCP
