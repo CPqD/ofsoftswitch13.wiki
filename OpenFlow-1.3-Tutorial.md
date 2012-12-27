@@ -261,3 +261,11 @@ send_openflow_msg(pi.dpid, (struct ofl_msg_header *)&mod->fm_msg, 0/*xid*/, true
 ###### App examples
 
 For examples of NOX applications using our modified API, please take a look on the [Hub](https://github.com/CPqD/nox13oflib/tree/master/src/nox/coreapps/hub) and [Switch](https://github.com/CPqD/nox13oflib/tree/master/src/nox/coreapps/switch) in the nox13oflib repository.
+
+## Useful pages
+
+You can find more information about Dpctl and NOX usage on the following pages:
+
+* [Dpctl Documentation](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Documentation)
+* [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
+* [NOX Documentation](https://github.com/CPqD/ofsoftswitch13/wiki) (Ongoing)
