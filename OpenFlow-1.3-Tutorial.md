@@ -122,7 +122,13 @@ The command above will create a topology with a single switch connecting two hos
 ## Using dpctl
 
 Dpctl is a good utility to change and show the network state in a fast manner, avoiding changes to your controller when you want only punctual actions.  
+
 Let's see some examples and how to make the hosts of the topology created in the last step ping each other.
+
+Further documentation and use cases are available in the links below:
+* [Dpctl Documentation](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Documentation)
+* [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
+
 
 ###### Examples
 Show all flows present in table 0.
