@@ -193,7 +193,7 @@ The example shows the addition of a meter to limit the packet rate, in Kbps, at 
     stat_req{type="mconf", flags="0x0"{meter_id= ffffffff"}
 
     RECEIVED:
-stat_repl{type="mconf", flags="0x0", stats=[{meter= 3"", flags="1", bands=[{type = drop, rate="10000", burst_size="0"}]}]}
+    stat_repl{type="mconf", flags="0x0", stats=[{meter= 3"", flags="1", bands=[{type = drop, rate="10000", burst_size="0"}]}]}
 
 #### stats-meter
 
