@@ -13,7 +13,7 @@ In order to be able to go through this tutorial you will need the following deve
 - [OpenFlow 1.3 Switch](https://github.com/CPqD/ofsoftswitch13)
 - [NOX OpenFlow 1.3 Controller](https://github.com/CPqD/nox13oflib) 
 - [Ofdissector for Wireshark]( https://github.com/CPqD/ofdissector)
-- [Mininet](http://yuba.stanford.edu/foswiki/bin/view/OpenFlow/Mininet)
+- [Mininet](http://mininet.github.com/)
 
 
 ## Setup
