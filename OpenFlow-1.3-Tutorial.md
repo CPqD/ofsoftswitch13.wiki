@@ -82,35 +82,6 @@ Download and Install
     git clone git://github.com/mininet/mininet
     mininet/util/install.sh -n
 
-Important: If you do not downloaded the pre-configured Virtual Machine, some changes are needed to run the software switch with mininet.
-
-To make it work you have make changes to the file node.py, where the commands to start the switches are called 
-
-    vim mininet/node.py
-
-Change the following piece of code
-
-    self.cmd( 'ofdatapath -i ' + ','.join( intfs ) +
-            ' punix:/tmp/' + self.name + mac_str + ' --no-slicing ' +
-            ' 1> ' + ofdlog + ' 2> ' + ofdlog + ' &' )
-    self.cmd( 'ofprotocol unix:/tmp/' + self.name +
-            ' tcp:%s:%d' % ( controller.IP(), controller.port ) +
-            ' --fail=closed ' + self.opts +
-            ' 1> ' + ofplog + ' 2>' + ofplog + ' &' )
-
-Change the code to
-
-    self.cmd( 'ofdatapath -i ' + ','.join( intfs ) +
-            ' punix:/var/run/' + self.name + '.sock --no-slicing '
-            +' 1> ' + ofdlog + ' 2> ' + ofdlog + ' &' ) 
-    self.cmd( 'ofprotocol unix:/var/run/' + self.name +
-            '.sock tcp:%s:%d' % ( controller.IP(), controller.port )+
-            ' 1> ' + ofplog + ' 2>' + ofplog + ' &' )
-
-Install the modified mininet     
-    
-    sudo make install .
-
 ## Starting the topology
 
 Let's start a simple topology on mininet. 
