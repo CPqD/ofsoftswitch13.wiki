@@ -80,7 +80,7 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
 
 **Usage Example**
 
-    dpctl unix:/var/run/s1.sock
+    dpctl unix:/var/run/s1.sock stats-desc
     SENDING:
     stat_req{type="desc", flags="0x0"}
 
