@@ -20,3 +20,23 @@ If you want to build from sources, follow the instructions below. (It will be ve
     cd backfire
     ./scripts/feeds update -a
     ./scripts/feeds install -a
+
+####Select the packages and build system
+    make menuconfig
+
+####Check for packages dependencies and build
+    make prereq
+    make   
+
+####Add OpenFlow
+    git clone https://github.com/CPqD/openflow-openwrt.git
+    cd ~/openwrt/backfire/packages/
+    ln -s ~/openwrt/openflow-openwrt/openflow-1.3/
+    ln -s ~/ofwrt/openflow-openwrt/openflow-1.3/files
+    make menuconfig
+
+Select the OpenFlow package under Network and build the image.
+    
+    make
+
+
