@@ -15,9 +15,17 @@ In order to be able to go through this tutorial you will need the following deve
 - [Ofdissector for Wireshark]( https://github.com/CPqD/ofdissector)
 - [Mininet](http://mininet.github.com/)
 
+##The shortest path...
+Mininet now has options to install the OpenFlow 1.3 software switch and NOX. 
 
-## Setup
-In this part we show how to do a fast setup. For more details please check their documentation.   
+    cd  $HOME/
+    git clone git://github.com/mininet/mininet
+    mininet/util/install.sh -n3fx
+
+The commands above will install Mininet, NOX and the ofsoftswitch in only one shot! But, if you prefer to install all of them separately, follow the steps below.
+
+## The long road
+In this part we show how to setup the tools required for this tutorial. For more details please check their documentation.   
 
 ###### OpenFlow 1.3 Software switch
 
