@@ -20,9 +20,18 @@ Mininet now has options to install the OpenFlow 1.3 software switch and NOX.
 
     cd  $HOME/
     git clone git://github.com/mininet/mininet
-    mininet/util/install.sh -n3fx
+    mininet/util/install.sh -n3fxw
 
-The commands above will install Mininet, NOX and the ofsoftswitch in only one shot! But, if you prefer to install all of them separately, follow the steps below.
+The commands above will install Mininet,the software switch, NOX and Wireshark in only one shot! 
+You still need to install the OpenFlow 1.3 plugin for wireshark.
+
+    $ sudo apt-get install scons
+    $ git clone https://github.com/CPqD/ofdissector    
+    $ cd src
+    $ export WIRESHARK=/usr/include/wireshark
+    $ scons install
+
+And that's it! But, if you prefer to install all of them separately, follow the steps below.
 
 ## The (not so) long road
 In this part we show how to setup the tools required for this tutorial. For more details please check their documentation.   
@@ -80,7 +89,6 @@ Building
 
     $ cd src
     $ scons install
-
 
 ###### Mininet
 
