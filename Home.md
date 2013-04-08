@@ -5,5 +5,6 @@ Welcome to the ofsoftswitch13 wiki!
 ## Resources
 
 * [OpenFlow 1.3 Tutorial](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-Tutorial)
+* [OpenFlow 1.3 for OpenWrt](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-for-OpenWRT)
 * [Dpctl Documentation](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Documentation)
 * [Dpctl Flow Mod Cases] (https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
