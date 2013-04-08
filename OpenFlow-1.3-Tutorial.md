@@ -24,7 +24,7 @@ Mininet now has options to install the OpenFlow 1.3 software switch and NOX.
 
 The commands above will install Mininet, NOX and the ofsoftswitch in only one shot! But, if you prefer to install all of them separately, follow the steps below.
 
-## The long road
+## The (not so) long road
 In this part we show how to setup the tools required for this tutorial. For more details please check their documentation.   
 
 ###### OpenFlow 1.3 Software switch
