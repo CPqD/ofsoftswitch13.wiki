@@ -32,11 +32,12 @@ If you want to build from sources, follow the instructions below. (It will be ve
     git clone https://github.com/CPqD/openflow-openwrt.git
     cd ~/openwrt/backfire/packages/
     ln -s ~/openwrt/openflow-openwrt/openflow-1.3/
+    cd ~/ofwrt/backfire/
     ln -s ~/openwrt/openflow-openwrt/openflow-1.3/files
+    cd ~/ofwrt/
     make menuconfig
 
 Select the OpenFlow package under Network and build the image.
-    
+    make kernel_menuconfig
     make
-
 
