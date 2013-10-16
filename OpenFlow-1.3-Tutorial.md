@@ -83,6 +83,7 @@ Install scons
     $ sudo apt-get install scons
 
 Set the Wireshark include directory
+
     $ export WIRESHARK=/usr/include/wireshark
 
 Building
@@ -143,6 +144,7 @@ Create a meter with a 10MB rate limiting
     $ sudo dpctl unix:/var/run/s1 meter-mod cmd=add,flags=1,meter=1 drop:rate=10000
 
 Create a flow that points to a meter instruction
+
     $ sudo dpctl unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1 meter:1 apply:output=2
 
 ###### Ping between the topology hosts
