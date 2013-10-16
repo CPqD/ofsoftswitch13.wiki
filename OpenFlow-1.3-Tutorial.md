@@ -129,7 +129,7 @@ Install a flow in the table 0, to match an IPv6 src address and output to port 2
 
 Install a flow in the table 0, with default parameters, matching on in_port and eth_type and a set_field action to rewrite the ip src.
 
-    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1,eth_type=0x800 apply:set_field=ipv4_src:192.168.0.1
+    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1,eth_type=0x800 apply:set_field=ip_src:192.168.0.1
 
 Create a group.
    
