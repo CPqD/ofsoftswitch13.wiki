@@ -122,38 +122,38 @@ Further documentation and use cases are available in the links below:
 ###### Examples
 Show all flows present in table 0.
 
-    $ sudo dpctl  unix:/var/run/s1 stats-flow table=0
+    $ sudo dpctl  unix:/tmp/s1 stats-flow table=0
 
 Install a flow in the table 0, to match an IPv6 src address and output to port 2.
 
-    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add eth_type=0x86dd,ipv6_src=2001:0db8:85a3:0042:0000:8a2e:0370:7334 apply:output=2
+    $ sudo dpctl  unix:/tmp/s1 flow-mod table=0,cmd=add eth_type=0x86dd,ipv6_src=2001:0db8:85a3:0042:0000:8a2e:0370:7334 apply:output=2
 
 Install a flow in the table 0, with default parameters, matching on in_port and eth_type and a set_field action to rewrite the ip src.
 
-    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1,eth_type=0x800 apply:set_field=ip_src:192.168.0.1
+    $ sudo dpctl  unix:/tmp/s1 flow-mod table=0,cmd=add in_port=1,eth_type=0x800 apply:set_field=ip_src:192.168.0.1
 
 Create a group.
    
-    $ sudo dpctl  unix:/var/run/s1 group-mod cmd=add,group=1,type=all
+    $ sudo dpctl  unix:/tmp/s1 group-mod cmd=add,group=1,type=all
 
 Install flow with an action to send to the group created.
 
-    $ sudo dpctl unix:/var/run/s1 flow-mod table=0,cmd=add eth_type=0x800,eth_src=00:01:02:03:04:05 apply:group=1
+    $ sudo dpctl unix:/tmp/s1 flow-mod table=0,cmd=add eth_type=0x800,eth_src=00:01:02:03:04:05 apply:group=1
 
 Create a meter with a 10MB rate limiting
 
-    $ sudo dpctl unix:/var/run/s1 meter-mod cmd=add,flags=1,meter=1 drop:rate=10000
+    $ sudo dpctl unix:/tmp/s1 meter-mod cmd=add,flags=1,meter=1 drop:rate=10000
 
 Create a flow that points to a meter instruction
 
-    $ sudo dpctl unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1 meter:1 apply:output=2
+    $ sudo dpctl unix:/tmp/s1 flow-mod table=0,cmd=add in_port=1 meter:1 apply:output=2
 
 ###### Ping between the topology hosts
 
 Just add two rules to direct the traffic from the port 1 to port 2 and from port 2 to port 1.
 
-    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add in_port=1 apply:output=2
-    $ sudo dpctl  unix:/var/run/s1 flow-mod table=0,cmd=add in_port=2 apply:output=1
+    $ sudo dpctl  unix:/tmp/s1 flow-mod table=0,cmd=add in_port=1 apply:output=2
+    $ sudo dpctl  unix:/tmp/s1 flow-mod table=0,cmd=add in_port=2 apply:output=1
     
 Now try to execute ping the between the hosts on mininet.
     
