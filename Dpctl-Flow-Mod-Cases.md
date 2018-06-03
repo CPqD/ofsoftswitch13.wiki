@@ -17,8 +17,8 @@ Field name   | Description
 in_port      | Switch input port
 meta         | Metadata passed between tables
 eth_dst      | Ethernet destination address
-eth_type     | Ethernet source address
-eth_src      | Ethernet frame type
+eth_type     | Ethernet frame type
+eth_src      | Ethernet source address
 vlan_vid     | VLAN id
 vlan_pcp     | VLAN priority
 ip_dscp      | IP DSCP
