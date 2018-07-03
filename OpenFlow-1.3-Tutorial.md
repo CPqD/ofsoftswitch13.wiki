@@ -44,8 +44,9 @@ Install Netbee dependencies
 
 Pre-Building
     
-Download the source code on http://www.nbee.org/download/nbeesrc-12-11-12.php
+Clone and install Netbee.
 
+    $ git clone https://github.com/netgroup-polito/netbee.git
     $ cd nbeesrc/src  
     $ cmake .
     $ make
