@@ -3,5 +3,5 @@ The example will be implemented directly adding new message types to the OpenFlo
 
 ## Topics
 
-* [Defining a new feature](https://github.com/CPqD/ofsoftswitch13/wiki/Defining-the-New-Messages)
+* [Defining a new feature](https://github.com/CPqD/ofsoftswitch13/wiki/Defining-New-Messages)
 * [Handling the new message in the switch side]()
