@@ -6,5 +6,5 @@ Welcome to the ofsoftswitch13 wiki!
 
 * [OpenFlow 1.3 Tutorial](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-Tutorial)
 * [OpenFlow 1.3 for OpenWrt](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-for-OpenWRT)
-* [Adding New OpenFlow messages] (https://github.com/CPqD/ofsoftswitch13/wiki/Adding-New-OpenFlow-Messages)
-* [Dpctl Flow Mod Cases] (https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
+* [Adding New OpenFlow messages](https://github.com/CPqD/ofsoftswitch13/wiki/Adding-New-OpenFlow-Messages)
+* [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
