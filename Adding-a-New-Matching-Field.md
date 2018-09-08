@@ -1,5 +1,6 @@
 In this tutorial, you will learn how to add support for a new matching field in BOFUSS.   
-The idea is to add support to TCP flags, not present in the OpenFlow specification. (Support to TCP flags was added to [OpenFlow 1.5](http://www.opennetworking.org/wp-content/uploads/2014/10/openflow-switch-v1.5.0.noipr.pdf) and it is not usual to receive questions if BOFUSS supports it.)  
+The idea is to add support to TCP flags, since it is not present in the OpenFlow 1.3 specification.  
+(Support to TCP flags was added to [OpenFlow 1.5](http://www.opennetworking.org/wp-content/uploads/2014/10/openflow-switch-v1.5.0.noipr.pdf) and it is usual to receive questions if BOFUSS supports it.)  
 
 # Topics
 [What do I need to know?](#what-do-i-need-to-know)  
