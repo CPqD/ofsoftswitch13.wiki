@@ -77,9 +77,9 @@ In the example, the switch listens in the TCP port 6654. The secure channel will
 
 ## N+1. Wait, BOFUSS? The repository says ofsofswitch13...
 
-The switch was never called ofsofswitch13. By a lack of imagination, first thing I did when porting OF 1.2 to 1.3 was to create a new repository and that was the name give. As ofsoftswitch13 is not the nicest name, the switch is commonly called as CPqD switch. 
+The switch was never called ofsofswitch13. By a lack of imagination, first thing I did when porting OF 1.2 to 1.3 was to create a new repository and that was the quick name I came up. As ofsoftswitch13 is not the nicest name, the switch is commonly called CPqD switch. 
 
-The problem to only call it CPqD switch is not fair to the other entities that have developed the base of the code. As it is true that version 1.2 and 1.3 of OpenFLow were implemented by me during my time at CPqD, the switch started in Stanford as the OpenFlow reference switch. Later it was upgraded by the work of Zoltán, from Ericsson's Traffic, to the version 1.1. 
+The problem to only refer to it as CPqD switch, it is not fair to the other entities that have developed the base of the code. As it is true that version 1.2 and 1.3 of OpenFLow were implemented by me during my time at CPqD, the switch started in Stanford as the OpenFlow reference switch. Later it was upgraded by the work of Zoltán, from Ericsson's Traffic Lab, to support OpenFlow 1.1.
 
 So, after talking to Zoltán and other collaborators we came up with the name BOFUSS which stands for: 
 
