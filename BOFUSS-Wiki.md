@@ -1,5 +1,6 @@
-Welcome to the ofsoftswitch13 wiki!
+Welcome to the Basic OpenFlow Software Switch (BOFUSS) wiki!
 
+* [F.A.Q](https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions)
 * [OpenFlow 1.3 Project Webpage](http://cpqd.github.com/ofsoftswitch13)
 
 ## Resources
