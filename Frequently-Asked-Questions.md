@@ -1,7 +1,11 @@
 # F.A.Q
 ***
 
-## 1. How do I change the number of tables?
+[1. How do I change the number of tables?](1.-How-do-I-change-the-number-of-tables?)
+
+
+
+## 1. How do I change the number of tables? 
 
 The current number of tables is 64. If you need more change the definition of **PIPELINE_TABLES** in [openflow.h](https://github.com/CPqD/ofsoftswitch13/blob/master/include/openflow/openflow.h)
 Example:
