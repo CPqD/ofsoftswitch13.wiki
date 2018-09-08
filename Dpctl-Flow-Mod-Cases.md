@@ -10,6 +10,7 @@ Flow-mod is the most variable command of dpctl. The number of match fields, inst
 We will start start with lists of all match fields, instructions and actions, because the first doubt is always: How is that field named?
 
 <a name='Match' />
+
 ## Match Fields     
 
 Field name   | Description
@@ -54,6 +55,7 @@ tunn_id      | Logical Port Metadata
 ext_hdr      | IPv6 Extension Header pseudo-field
 
 <a name='Instructions' />
+
 ## Instructions
 
 Field name   | Description
@@ -66,6 +68,7 @@ clear        | Clear the action set
 meter        | Apply meter
 
 <a name='Actions' />
+
 ## Actions
 
 Field name   | Description
@@ -88,6 +91,7 @@ nw_dec       | Decrement IP TTL
 set_field    | Set one packet field
 
 <a name='Mod' />
+
 ## Flow Mod Cases
 
 * [Inport](#inport)
@@ -111,7 +115,8 @@ The simplest flow mod is the one which matches all fields. To create this flow j
     OK.
 
 <a name='inport' />
-#### Inport
+
+### Inport
 
 Inport is one of the most common fields to match. In our example we will see how easy is to establish connection between two hosts attached to the ports 1 and 2.
 
@@ -132,7 +137,8 @@ Inport is one of the most common fields to match. In our example we will see how
 After the addition of these flows, packets should be forwarded in both ways. Pretty easy.  
 
 <a name='ethernet' />
-#### Ethernet header
+
+### Ethernet header
 
 The fields to match in the Ethernet header are the source and destination MAC and the Ethernet type. The Ethernet type is should be a very common field, as it is a pre-requisite for upper layer fields.
 
@@ -176,7 +182,8 @@ The ethernet source and destination address fields can be masked. In the example
     flow_mod{table="0", cmd="add", cookie="0x0", mask="0x0", idle="0", hard="0", prio="32768", buf="none", port="any", group="any", flags="0x0", match=oxm{eth_dst="10:11:22:33:45:55", eth_dst_mask="ff:00:00:00:00:00", in_port="1", eth_type="0x800"}, insts=[apply{acts=[out{port="2"}]}]}
 
 <a name='vlan' />
-#### VLAN
+
+### VLAN
 
 OpenFlow specifies two match field for Vlans, the vlan id and vlan priority. 
 The first example shows how to match on Vlan fields.
@@ -209,7 +216,8 @@ The second example install a flow to pop the tag pushed in the example above.
     OK.
 
 <a name='mpls' />
-#### MPLS
+
+### MPLS
 
 Dpctl can install flows with the MPLS label and TC fields. The first examples shows a flow with both field in the match. To match MPLS fields the ethertype should be present with a value of 0x8847 or 0x8848, if that field is not present the switch returns a bad pre-requisite error. 
 
@@ -239,7 +247,8 @@ In the last example, a flow with a pop mpls label action is installed.
     OK. 
 
 <a name='pbb' />
-#### PBB
+
+### PBB
 
 OpenFlow 1.3 allows flows to match the service identifier (I-SID) of the first PBB tag. In our example, we will show how to match this field and how to create a PBB packet with the I-TAG and the B-TAG, which are inserted using the push_pbb action and push_vlan action, with the ethernet type equals to 0x88A8. 
 
@@ -251,7 +260,8 @@ OpenFlow 1.3 allows flows to match the service identifier (I-SID) of the first P
     OK.
 
 <a name='arp' />
-#### ARP
+
+### ARP
 
 OpenFlow supports ARP source and target IP addresses, the source and target ethernet addresses and the Opcode.
 
@@ -266,7 +276,8 @@ In the example, the flow have all ARP possible fields.
 
 
 <a name='ipv4' />
-#### IPv4 header
+
+### IPv4 header
 
 There are five fields to match in the IPv4 header. Beyond the source and destination address it's possible to match the ip proto and the ecn and dscp fields which belongs to the IP TOS. The pre-requisite to match is the ethernet type equals to 0x800.
 
@@ -280,7 +291,8 @@ Our first example shows a flow with IP source and destination addresses. The des
     OK.
 
 <a name='ipv6' />
-#### IPv6 header
+
+### IPv6 header
 
 OpenFlow 1.2 brought IPv6 to the light with the possibility to match the source and destination addresses and the flow label. Also, ICMPv6 and the Neighbor Discovery Protocols were added to the specification, and will be covered in next topics. 
 
@@ -294,7 +306,8 @@ The example shows a flow with IPv6 source and destination addresses. The destina
     OK.
 
 <a name='transport' />
-#### UDP and TCP
+
+### UDP and TCP
 
 OpenFlow supports UDP and TCP source and destination ports. Due to the similarity of flows containing these fields, we are covering both in just one topic.
 
