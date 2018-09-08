@@ -1,9 +1,15 @@
 # F.A.Q
 ***
 
-[1. How do I change the number of tables?](1.-How-do-I-change-the-number-of-tables?)
+[1. How do I change the number of tables?](#1-how-do-i-change-the-number-of-tables)  
+[2. How do I change the maximum number of flow entries in a Flow Table?](#2-how-do-i-change-the-maximum-number-of-flow-entries-in-a-flow-table)  
+[3. Does the switch supports in-band connections?](#3-does-the-switch-supports-in-band-connections)  
+[4. Why I cannot compile for OpenWRT?](#4-why-i-cannot-compile-for-openwrt)  
+[5. Why I cannot use queues with Mininet?](#5-why-i-cannot-use-queues-with-mininet)  
+[6. How do I connect the switch to a physical interface?](#6-how-do-i-connect-the-switch-to-a-physical-interface)  
+[7. What is the difference between *punix/unix* and *tcp/ptcp* for the ofdatapath and ofprotocol commands?](#7-what-is-the-difference-between-punixunix-and-tcpptcp-for-the-ofdatapath-and-ofprotocol-commands)  
 
-
+[N+1. Wait, BOFUSS? The repository name says ofsofswitch13...](#n1-wait-bofuss-the-repository-name-says-ofsofswitch13)  
 
 ## 1. How do I change the number of tables? 
 
@@ -79,7 +85,7 @@ In the example, the switch listens in the TCP port 6654. The secure channel will
 
 ***
 
-## N+1. Wait, BOFUSS? The repository says ofsofswitch13...
+## N+1. Wait, BOFUSS? The repository name says ofsofswitch13...
 
 The switch was never called ofsofswitch13. By a lack of imagination, first thing I did when porting OF 1.2 to 1.3 was to create a new repository and that was the quick name I came up. As ofsoftswitch13 is not the nicest name, the switch is commonly called CPqD switch. 
 
