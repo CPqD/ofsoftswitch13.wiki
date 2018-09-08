@@ -53,7 +53,7 @@ struct ofp_max_queues_reply{
 
 ### Define internal struct representation
 
-Now the internal structs shall be defined in the [oflib](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/).  The oflib contains multiple files defining structs, functions to pack and unpack plus printing utilities. The file that defines the struct for all OpenFlow messages is [ofl-messages.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/ofl-messages.h). The other struct files (e.g: [ofl-structs.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/ofl-structs.h) and [ofl-actions.h]() 
+Now the internal structs shall be defined in the [oflib](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/).  The oflib contains multiple files defining structs, functions to pack and unpack plus printing utilities. The file that defines the struct for all OpenFlow messages is [ofl-messages.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/ofl-messages.h). The other struct files (e.g: [ofl-structs.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/ofl-structs.h) and [ofl-actions.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/ofl-actions.h)) 
 
 Notice that there is only need to specify the reply message, since the request message does not contain any other information and can be represented simply by the struct ofl_msg_header header (presented below for completeness). 
 
