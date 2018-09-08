@@ -3,7 +3,7 @@
 * [Match Fields List](#Match)
 * [Instructions List](#Instructions)
 * [Actions List](#Actions) 
-* [Flow mod Cases] (#Mod) 
+* [Flow mod Cases](#Mod) 
 
 Flow-mod is the most variable command of dpctl. The number of match fields, instructions and actions, always raise doubts on how to add some specific flow. So this page aims to be a reference for people starting to get used with the wide range of possibilities that flow mod brings. 
 
