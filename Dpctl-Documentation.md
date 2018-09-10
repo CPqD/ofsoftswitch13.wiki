@@ -30,6 +30,7 @@ The SWITCH argument should use one of the following active OpenFlow connection m
 The command above shows the available dpctl but some doubts may appear on how to use some of them. So lets's have a closer look at all commands with usage examples.
 
 <a name='Features' />
+
 ### Features 
 Dpctl sends a features request message to the switch, which answers with a features reply.
 
@@ -43,6 +44,7 @@ The reply message should look like this.
 Where **_dpid_** is the datapath identification, **_buffs_** is the number of packets the switch can buffer, **_tabs_** is the number of flow_tables, **_aux_id_** refers to the auxiliary connection id and **_caps_** is the value of the switch capabilities bitmask.
 
 <a name='Config' />
+
 ### Get-config and set-config
 Dpctl can query and set switch configuration parameters.
 
@@ -75,6 +77,7 @@ Now we query again to check the changes
     conf_repl{conf={flags="0x1", mlen="512"}}
 
 <a name='Desc' />
+
 ### Status description
 Query description of switch hardware and software, where **_mfr_** is the manufacturer description, **_hw_** is the hardware description, **_sw_** is the software description, **_sn_** is the serial number and, **_dp_** refers to the datapath description. 
 
@@ -90,6 +93,7 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
     Reference Userspace Switch Datapath"}
 
 <a name='Table' /> 
+
 ### Table status
 
 #### stats-table
@@ -105,6 +109,7 @@ Query description of switch hardware and software, where **_mfr_** is the manufa
     stat_repl{type="table", flags="0x0", stats=[{table="0", active="0", lookup="305", match="0", {table="1", active="0", lookup="0", match="0", {table="2", active="0", lookup="0", match="0", {table="3", active="0", lookup="0", match="0", {table="4", active="0", lookup="0", match="0", {table="5", active="0", lookup="0", match="0", {table="6", active="0", lookup="0", match="0", {table="7", active="0", lookup="0", match="0", {table="8", active="0", lookup="0", match="0", {table="9", active="0", lookup="0", match="0", {table="10", active="0", lookup="0", match="0", {table="11", active="0", lookup="0", match="0", {table="12", active="0", lookup="0", match="0", {table="13", active="0", lookup="0", match="0", {table="14", active="0", lookup="0", match="0", {table="15", active="0", lookup="0", match="0", {table="16", active="0", lookup="0", match="0", {table="17", active="0", lookup="0", match="0", {table="18", active="0", lookup="0", match="0", {table="19", active="0", lookup="0", match="0", {table="20", active="0", lookup="0", match="0", {table="21", active="0", lookup="0", match="0", {table="22", active="0", lookup="0", match="0", {table="23", active="0", lookup="0", match="0", {table="24", active="0", lookup="0", match="0", {table="25", active="0", lookup="0", match="0", {table="26", active="0", lookup="0", match="0", {table="27", active="0", lookup="0", match="0", {table="28", active="0", lookup="0", match="0", {table="29", active="0", lookup="0", match="0", {table="30", active="0", lookup="0", match="0", {table="31", active="0", lookup="0", match="0", {table="32", active="0", lookup="0", match="0", {table="33", active="0", lookup="0", match="0", {table="34", active="0", lookup="0", match="0", {table="35", active="0", lookup="0", match="0", {table="36", active="0", lookup="0", match="0", {table="37", active="0", lookup="0", match="0", {table="38", active="0", lookup="0", match="0", {table="39", active="0", lookup="0", match="0", {table="40", active="0", lookup="0", match="0", {table="41", active="0", lookup="0", match="0", {table="42", active="0", lookup="0", match="0", {table="43", active="0", lookup="0", match="0", {table="44", active="0", lookup="0", match="0", {table="45", active="0", lookup="0", match="0", {table="46", active="0", lookup="0", match="0", {table="47", active="0", lookup="0", match="0", {table="48", active="0", lookup="0", match="0", {table="49", active="0", lookup="0", match="0", {table="50", active="0", lookup="0", match="0", {table="51", active="0", lookup="0", match="0", {table="52", active="0", lookup="0", match="0", {table="53", active="0", lookup="0", match="0", {table="54", active="0", lookup="0", match="0", {table="55", active="0", lookup="0", match="0", {table="56", active="0", lookup="0", match="0", {table="57", active="0", lookup="0", match="0", {table="58", active="0", lookup="0", match="0", {table="59", active="0", lookup="0", match="0", {table="60", active="0", lookup="0", match="0", {table="61", active="0", lookup="0", match="0", {table="62", active="0", lookup="0", match="0", {table="63", active="0", lookup="0", match="0"]}
 
 <a name='Group' />
+
 ### Group commands
 
 These commands can be used to query for status, description, features and modification of the group table.
@@ -166,6 +171,7 @@ The stats-group command is utilized to get group entries statistics.
     stat_repl{type="grp_features", flags="0x0", types="3", capabilities="1 [all: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, sel: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, ind: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/, ff: max_groups=255, actions= out/ttl_out/mpls_ttl/vlan_psh/mpls_psh/queue/nw_ttl/set_field/}
 
 <a name='Meter' />
+
 ### Meter commands 
 
 #### meter-mod
@@ -207,7 +213,7 @@ The example shows the addition of a meter to limit the packet rate, in Kbps, at 
     RECEIVED:
     stat_repl{type="mstats", flags="0x0", stats=[{meter= 3"", flow_cnt="0", pkt_in_cnt="0", byte_in_cnt="0"duration_sec="0", duration_nsec="0", bands=[{pkt_band_cnt="0", byte_band_cnt="0"}]}]}
 
-####meter-features
+#### meter-features
 
 **Usage Example**
 
@@ -272,6 +278,7 @@ The example query the switch for port 1 statistics.
     stat_repl{type="port", flags="0x0", stats=[{port="1", rx_pkt="64", tx_pkt="0", rx_bytes="10356", tx_bytes="0", rx_drops="0", tx_drops="0", rx_errs="0", tx_errs="0", rx_frm="0", rx_over="0", rx_crc="0", coll="0"}]}
 
 <a name='Flow' />
+
 ### Flow commands
 
 Flow related commands, probably, will be the most utilized and are the most variable one due to the diversity of possible match fields, instructions and actions. In this page we will show only basic examples of . For a more complete list please visit the [Flow-mod page](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases) in the wiki. 
