@@ -34,6 +34,8 @@ The OpenFlow Extended Match (OXM) is a flexible Type-Value-Lenght format defined
   If the field is masked HasMask should be 1 and the Lenght of the value is 8, because there are IP and its respective mask.  
 It is recommended to read the specification to make it clear you become familiar with the idea. It is the basic knowledge to create your own match field.
 
+* This code was not implemented at all. The idea is to have pointers to the files and necessary modifications. Let me know if something does not look right or can be improved.
+
 ***
 
 ## Overview of a NetPDL description
