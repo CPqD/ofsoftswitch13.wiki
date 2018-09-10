@@ -6,8 +6,17 @@ The idea is to add support to TCP flags, since it is not present in the OpenFlow
 [What do I need to know?](#what-do-i-need-to-know)  
 [Overview of a NetPDL description](#overview-of-a-netpdl-description)  
 [OXM Definition](#oxm-definition)  
-[Parsing the OXM Field](#parsing-the-oxm-field)
+[Parsing the OXM Field](#parsing-the-oxm-field)  
+[Extracting the TCP flags from the packet](#extracting-the-tcp-flags-from-the-packet)
  
+# List of files (mentioned or extended)
+
+[customnetpdl.xml file](https://github.com/CPqD/ofsoftswitch13/blob/master/customnetpdl.xml)  
+[openflow.h](https://github.com/CPqD/ofsoftswitch13/blob/master/include/openflow/openflow.h)  
+[oflib/oxm-match.def](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.def)  
+[oflib/oxm-match.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.h)  
+[oflib/oxm-match.c](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.c)  
+[nbee_link/nbee_link.ccp](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.cpp)
 ***
 
 ## What do I need to know?
@@ -168,3 +177,43 @@ case OFI_OXM_OF_TCP_FLAGS_W:{
 }
 ```
 
+***
+
+## Extracting the TCP flags from the packet
+
+The last required step is to extract the parsed field from Netbee. In the file [nbee_link/nbee_link.ccp](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.cpp), look for the code that gets the TCP_SRC and TCP_DST fields
+
+```C
+if (protocol_Name.compare("tcp") == 0 && pkt_proto->tcp == NULL){
+   pkt_proto->tcp = (struct tcp_header *) ((uint8_t*) pktin->data + proto->Position);
+   PDMLReader->GetPDMLField(proto->Name, (char*) "sport", proto->FirstField, &field);
+   nblink_extract_proto_fields(pktin, field, pktout, OXM_OF_TCP_SRC);
+   PDMLReader->GetPDMLField(proto->Name, (char*) "dport", proto->FirstField, &field);
+   nblink_extract_proto_fields(pktin, field, pktout, OXM_OF_TCP_DST);
+   /* Add TCP flags */
+    PDMLReader->GetPDMLField(proto->Name, (char*) "flags", proto->FirstField, &field);
+    nblink_extract_proto_fields(pktin, field, pktout, OXM_OF_TCP_FLAGS);
+}
+
+The flags will come with the header lenght and the reserved bits, so you need to turn off these bits in the function *nblink_extract_proto_fields*
+
+```C
+if (field->Mask != NULL)
+{
+    uint8_t i;
+    uint8_t *masked_field;
+    if (header == OXM_OF_VLAN_VID){
+    ...
+    }
+    else if (header == OXM_OF_TCP_FLAGS){
+        uint16_t value;
+        sscanf(field->Value, "%hx", &value);
+        ofl_structs_match_put16(pktout, header, value & field->Mask);
+    }
+    ...
+}
+```
+
+And that is it. After this point the switch should be able to match on TCP flags. You may want to add TCP_FLAGS to the printing helper functions, but this is out of the scope of this tutorial.
+
+If you find any mistake, or think something is not well explained, drop me a line. Even better, if you feel you can improve this tutorial, feel free to add your changes :-)
