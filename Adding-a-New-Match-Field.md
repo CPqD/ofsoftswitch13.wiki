@@ -4,16 +4,20 @@ The idea is to add support to TCP flags, since it is not present in the OpenFlow
 
 # Topics
 [What do I need to know?](#what-do-i-need-to-know)  
-[Overview of a NetPDL description](#overview-of-a-netpdl-description)
+[Overview of a NetPDL description](#overview-of-a-netpdl-description)  
+[OXM Definition](#oxm-definition)  
+[Parsing the OXM Field](#parsing-the-oxm-field)
  
+***
+
 ## What do I need to know?
 
 * The switch uses an external library called [Netbee](https://github.com/netgroup-polito/netbee) to perform packet parsing.  
 Netbee can quite a pain when it comes to installing in newer version of Linux distros, but it is makes life easier when it comes to extending the parsing functionality of the switch. 
 
-* There is a file named customnetpdl.xml in the root directory of the switch. It contains the description of protocols needed by Netbee to perform packet parsing.
+* There is a file named [customnetpdl.xml file](https://github.com/CPqD/ofsoftswitch13/blob/master/customnetpdl.xml) in the root directory of the switch. It contains the description of protocols needed by Netbee to perform packet parsing.
 
-* You do not need to be an expert in XML or be experienced with Netbee to be able to add a new protocol or a new field. You just need to base your code in a similar protocol already included in the file. This guide will also give an overview of the XML fields that matter for the switch. If you are not happy about it and want to know a lot about it, I do recommend checking [article that describes the NetPDL format](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.108.4361&rep=rep1&type=pdf). 
+* You do not need to be an expert in XML or be experienced with Netbee to be able to add a new protocol or a new field. You just need to base your code in a similar protocol already included in the file. This guide will also give an overview of the XML fields that matter for the switch. If you are not happy about it and want to know a lot about it, I do recommend checking the [article that describes the NetPDL format](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.108.4361&rep=rep1&type=pdf). 
 
 * OpenFlow Extended Match (OXM).  
 The OpenFlow Extended Match (OXM) is a flexible Type-Value-Lenght format defined to support extensible match fields. Each field has a header composed of Class, Field Type, OXM Hasmask flag and the Lenght. For example, the IP source is defined as: 
@@ -21,9 +25,11 @@ The OpenFlow Extended Match (OXM) is a flexible Type-Value-Lenght format defined
   If the field is masked HasMask should be 1 and the Lenght of the value is 8, because there are IP and its respective mask.  
 It is recommended to read the specification to make it clear you become familiar with the idea. It is the basic knowledge to create your own match field.
 
+***
+
 ## Overview of a NetPDL description
 
-A very simple and easy to understand example is UDP. The XML presented below is a full NetPDL description of the UDP fields required to parse the protocol with Netbee. Do not bother about the NetPDL field, as you will find it in the customnetpdl.xml file. We only care about the protocol description.
+A very simple and easy to understand example is UDP. The XML presented below is a full NetPDL description of the UDP fields required to parse the protocol with Netbee. Do not bother about the NetPDL field, as you will find it in the [customnetpdl.xml file](https://github.com/CPqD/ofsoftswitch13/blob/master/customnetpdl.xml) file. We only care about the protocol description.
 
 ```XML
 <?xml version="1.0" encoding="utf-8"?>
@@ -76,5 +82,89 @@ The TCP protocol is already fully described in the [customnetpdl.xml file](https
 ``` 
 The TCP flags require a mask field, because it is part of the 16 bits that compose the TCP data offset(4bits), reserved(3 bits). Then, come the 9 bits of the TCP flags. Masks also make it possible and easy to parse the value of each individual flag as seem above.
 
-## Adding OpenFlow Extended Match definition  
+***
+
+## OXM definition  
+
+**To make things easier, this tutorial will use the same values defined for the TCP flags from [OpenFlow 1.5].**
+
+Find the enum enum oxm_ofb_match_fields in [openflow.h](https://github.com/CPqD/ofsoftswitch13/blob/master/include/openflow/openflow.h) and add *OFPXMT_OFB_TCP_FLAGS* at the end:
+
+```C
+/* OXM Flow match field types for OpenFlow basic class. */
+enum oxm_ofb_match_fields {
+    OFPXMT_OFB_IN_PORT        = 0,  /* Switch input port. */
+    ...
+    OFPXMT_OFB_TCP_FLAGS = 42, /* TCP flags. */
+};
+```
+
+In the same file, add the definitions that uses the macros *OXM_HEADER* and *OXM_HEADER_W*. These macros build the regular and masked OXM header in an uint32_t, by shifting the header fields to their respective starting and positions.
+
+```C
+/* The flags in the TCP header.
+*
+* Prereqs:
+* OXM_OF_ETH_TYPE must be either 0x0800 or 0x86dd.
+* OXM_OF_IP_PROTO must match 6 exactly.
+*
+* Format: 16-bit integer with 4 most-significant bits forced to 0.
+*
+* Masking: Bits 0-11 fully maskable. */
+#define OXM_OF_TCP_FLAGS OXM_HEADER (0x8000, OFPXMT_OFB_TCP_FLAGS, 2)
+#define OXM_OF_TCP_FLAGS_W OXM_HEADER_W(0x8000, OFPXMT_OFB_TCP_FLAGS, 2)
+```
+Did you notice the comments about the Prereqs of the field? OpenFlow requires some OXM fields from layer 3 and 4 to have valid protocols in the inferior layers. For example, to match IPv4 fields, one must also add the field OXM_OF_ETH_TYPE = 0x0800 to the whole match.
+
+The switch has some macros that define the supported fields and contain the pre requisites of a match. The definitions are 
+[oflib/oxm-match.def](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.def).
+
+Add the following definition for the non masked and masked TCP flags OXM
+
+```C
+DEFINE_FIELD_M  (OF_TCP_FLAGS,  OXM_DL_IP_ANY,   IPPROTO_TCP,    true)
+```
+That definition simply tells the field name, the requisites (OXM_DL_IP_ANY == IPv4 or IPv6) and true says it is a maskable field.
+
+That definition will also create the definition for the non masked OXM. For this reason the number of supported fields must be increased by two. Change the in [oflib/oxm-match.h](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.h) the value of *NUM_OXM_FIELDS*.
+
+```C
+enum oxm_field_index {
+#define DEFINE_FIELD(HEADER,DL_TYPES, NW_PROTO, MASKABLE) \
+        OFI_OXM_##HEADER,
+#include "oxm-match.def"
+    NUM_OXM_FIELDS = 58
+};
+```
+
+***
+
+## Parsing the OXM field
+
+Search for the function *parse_oxm_entry* In the file [oflib/oxm-match.c](https://github.com/CPqD/ofsoftswitch13/blob/master/oflib/oxm-match.c). Handle the masked and non masked cases for TCP flags:
+
+```C
+case OFI_OXM_OF_TCP_FLAGS:{
+    uint16_t* tcp_flags = (uint16_t*) value;
+    ofl_structs_match_put16(match, f->header, ntohs(*tcp_flags));
+    return 0;
+}
+
+case OFI_OXM_OF_TCP_FLAGS_W:{
+     uint16_t tcp_flags = ntohs((uint16_t*) value));
+     uint16_t tcp_flags_mask = ntohs(*((uint16_t*) mask));
+
+     if (check_bad_wildcard16(tcp_flags, tcp_flags_mask)){
+         return ofp_mkerr(OFPET_BAD_MATCH, OFPBMC_BAD_WILDCARDS);
+     }
+     /* According to OpenFlow only the bits, from the least significant bit, 0 to 11 are valid
+        while the remaining should be always set to 0.
+      */
+     if (tcp_flags & F000){
+         return ofp_mkerr(OFPET_BAD_MATCH, OFPBMC_BAD_VALUE);
+     }
+  
+     ofl_structs_match_put16m(match, f->header, tcp_flags, tcp_flags_mask);
+}
+```
 
