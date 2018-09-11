@@ -2,7 +2,7 @@
 
 Welcome to the BOFUSS wiki!
 
-## [F.A.Q](https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions)
+# [F.A.Q](https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions)
 
 ### [List of Contributors](https://github.com/CPqD/ofsoftswitch13/wiki/List-of-Contributors)
 
