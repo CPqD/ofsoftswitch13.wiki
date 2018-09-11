@@ -15,7 +15,7 @@ In order to be able to go through this tutorial you will need the following deve
 - [Ofdissector for Wireshark]( https://github.com/CPqD/ofdissector)
 - [Mininet](http://mininet.github.com/)
 
-##The shortest path...
+## The shortest path...  
 Mininet now has options to install the OpenFlow 1.3 software switch and NOX. 
 
     cd  $HOME/
@@ -181,6 +181,8 @@ Filter flow_mod messages
 
 ## Creating a basic NOX application
 
+**It is strongly recommended to use a controller under constant development, such as Ryu or ONOS. I will keep this section just for past reference** 
+
 Now it's time to learn about the modifications on the NOX C++ API needed to reflect OpenFlow 1.3 changes, showing the essential code that an application expects to run. For a more detailed description of NOX, as we
 will focus on the API changes, please look at [NOX Classic Wiki](https://github.com/noxrepo/nox-classic/wiki/Developing-in-NOX).     
 
@@ -265,4 +267,3 @@ You can find more information about Dpctl and NOX usage on the following pages:
 
 * [Dpctl Documentation](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Documentation)
 * [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
-* [NOX Documentation](https://github.com/CPqD/ofsoftswitch13/wiki) (Ongoing)
