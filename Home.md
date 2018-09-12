@@ -10,7 +10,8 @@ Welcome to the BOFUSS wiki!
 
 ##  Usage resources
 
-### [Ofprotocol Manual](https://github.com/CPqD/ofsoftswitch13/wiki/ofprotocol-Man-Page)
+### [Ofdatapath command Manual](https://github.com/CPqD/ofsoftswitch13/wiki/Ofdatapath-Manual)
+### [Ofprotocol command Manual](https://github.com/CPqD/ofsoftswitch13/wiki/ofprotocol-Man-Page)
 ### [OpenFlow 1.3 Tutorial](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-Tutorial)
 ### [OpenFlow 1.3 for OpenWrt](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-for-OpenWRT)
 ### [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
