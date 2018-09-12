@@ -69,7 +69,7 @@ In the case of the secure channel, it can actively start a connection with a con
 
 **Connect the switch to the secure channel using linux sockets**
 ```bash
-$sudo ofdatapath --datapath-id=0x0000000000000001--interfaces=eth1 punix:/tmp/s1
+$sudo ofdatapath --datapath-id=000000000001 --interfaces=eth1 punix:/tmp/s1
 $sudo ofprotocol unix:/tmp/s1 tcp:127.0.01:6653 
 ```
 In the example above /tmp/s1 is the Unix domain socket file name. The ofprotocol connects to the switch through the unix socket and to the controller listening in the localhost port 6653.
