@@ -29,7 +29,17 @@ The current defined number is 4096. If you need more change the definition of **
 ***
 ## 3. Does the switch supports in-band connections?
 
-The switch currently does not have working support for in-band connections. The code needs to be updated to reflect OpenFlow 1.3 changes. 
+The switch currently does not have full working support for in-band connections. Even though it is the default operating mode, it only works if:
+
+* You use use manual discovery of the controller 
+* The controller is running locally.
+* You connect ofdatapath to ofprotocol using an Unix socket.  
+
+Do not expect it will work if you want to have a connection across multiple switches if you do not use the above setup. 
+The code needs to be updated to reflect OpenFlow 1.3 changes. 
+
+For more detailed information consult the [ofprotocol manual page](https://github.com/CPqD/ofsoftswitch13/wiki/ofprotocol-Man-Page).
+
 ***
 
 ## 4. Why I cannot compile for OpenWRT?
