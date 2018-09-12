@@ -57,7 +57,7 @@ self.addSwitch( 's3', cls=UserSwitch, dpopts='')
 Simply add the interfaces you would like to the **--interfaces** argument from ofdatapath command.
 
 ```bash
-sudo ofdatapath --datapath-id=0x0000000000000001--interfaces=real_if1,real_if2 punix:/tmp/s1
+sudo ofdatapath --datapath-id=000000000001--interfaces=real_if1,real_if2 punix:/tmp/s1
 ```
 
 ***
