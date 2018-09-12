@@ -67,7 +67,7 @@ self.addSwitch( 's3', cls=UserSwitch, dpopts='')
 Simply add the interfaces you would like to the **--interfaces** argument from ofdatapath command.
 
 ```bash
-sudo ofdatapath --datapath-id=000000000001--interfaces=real_if1,real_if2 punix:/tmp/s1
+sudo ofdatapath --datapath-id=0000000000000001--interfaces=real_if1,real_if2 punix:/tmp/s1
 ```
 
 ***
@@ -79,7 +79,7 @@ In the case of the secure channel, it can actively start a connection with a con
 
 **Connect the switch to the secure channel using linux sockets**
 ```bash
-$ sudo ofdatapath --datapath-id=000000000001 --interfaces=eth1 punix:/tmp/s1
+$ sudo ofdatapath --datapath-id=0000000000000001 --interfaces=eth1 punix:/tmp/s1
 $ sudo ofprotocol unix:/tmp/s1 tcp:127.0.01:6653 
 ```
 In the example above /tmp/s1 is the Unix domain socket file name. The ofprotocol connects to the switch through the unix socket and to the controller listening in the localhost port 6653.
@@ -88,7 +88,7 @@ In the example above /tmp/s1 is the Unix domain socket file name. The ofprotocol
 
 If for some reason the control channel needs to run in a machine different than the datapath, you can use TCP sockets. Suppose the switch is running in a machine with IP 192.168.0.1.
 ```bash
-$ sudo ofdapath --datapath-id=0x0000000000000001--interfaces=eth1 ptcp:6654
+$ sudo ofdapath --datapath-id=0000000000000001--interfaces=eth1 ptcp:6654
 $ sudo ofprotocol tcp:192.168.0.1:6654 tcp:127.0.0.1:6653 
 ```
 In the example, the switch listens in the TCP port 6654. The secure channel will then actively connect to the ofdapath at tcp:192.168.0.1:6654. Again, it connect to a controller running locally at port 6653.
