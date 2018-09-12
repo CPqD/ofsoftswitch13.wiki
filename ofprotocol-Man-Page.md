@@ -1,5 +1,3 @@
-# ofprotocol's Manual 
-
 ### Description
 > The *ofprotocol* program sets up a secure channel between a local
 OpenFlow datapath and a remote controller. It connects to
