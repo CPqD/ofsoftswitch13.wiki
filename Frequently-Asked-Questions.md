@@ -8,6 +8,7 @@
 [5. Why I cannot use queues with Mininet?](#5-why-i-cannot-use-queues-with-mininet)  
 [6. How do I connect the switch to a physical interface?](#6-how-do-i-connect-the-switch-to-a-physical-interface)  
 [7. What is the difference between *punix/unix* and *tcp/ptcp* for the ofdatapath and ofprotocol commands?](#7-what-is-the-difference-between-punixunix-and-tcpptcp-for-the-ofdatapath-and-ofprotocol-commands)  
+[8. How can I use the switch in Mininet][https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions/_edit#8-how-can-i-use-the-switch-in-mininet]  
 
 [N+1. Wait, BOFUSS? The repository name says ofsofswitch13...](#n1-wait-bofuss-the-repository-name-says-ofsofswitch13)  
 
@@ -92,6 +93,26 @@ $ sudo ofdapath --datapath-id=0000000000000001--interfaces=eth1 ptcp:6654
 $ sudo ofprotocol tcp:192.168.0.1:6654 tcp:127.0.0.1:6653 
 ```
 In the example, the switch listens in the TCP port 6654. The secure channel will then actively connect to the ofdapath at tcp:192.168.0.1:6654. Again, it connect to a controller running locally at port 6653.
+
+***
+
+## 8. How can I use the switch in Mininet?
+
+Mininet support the OpenFlow 1.0 userspace switch from Stanford. Since BOFUSS is basically an upgraded version of that switch, to use it in Mininet you just need to have the switch installed and use the --switch user option.
+
+Moreover, you can also install the switch along with Mininet. If you follow the commands bellow, the installation should be quick, clean and painless :-)
+
+```bash
+cd  $HOME/
+git clone git://github.com/mininet/mininet
+mininet/util/install.sh -n3f
+```
+
+One example of how to start a topology:
+
+```bash
+sudo mn --topo single,2 --mac --switch user --controller remote
+```
 
 ***
 
