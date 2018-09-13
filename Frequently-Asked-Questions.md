@@ -8,7 +8,7 @@
 [5. Why I cannot use queues with Mininet?](#5-why-i-cannot-use-queues-with-mininet)  
 [6. How do I connect the switch to a physical interface?](#6-how-do-i-connect-the-switch-to-a-physical-interface)  
 [7. What is the difference between *punix/unix* and *tcp/ptcp* for the ofdatapath and ofprotocol commands?](#7-what-is-the-difference-between-punixunix-and-tcpptcp-for-the-ofdatapath-and-ofprotocol-commands)  
-[8. How can I use the switch in Mininet](https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions/_edit#8-how-can-i-use-the-switch-in-mininet)   
+[8. How can I use the switch in Mininet?](https://github.com/CPqD/ofsoftswitch13/wiki/Frequently-Asked-Questions/_edit#8-how-can-i-use-the-switch-in-mininet)   
 
 [N+1. Wait, BOFUSS? The repository name says ofsofswitch13...](#n1-wait-bofuss-the-repository-name-says-ofsofswitch13)  
 
