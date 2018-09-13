@@ -15,6 +15,7 @@ Welcome to the BOFUSS wiki!
 ### [OpenFlow 1.3 Tutorial](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-Tutorial)
 ### [OpenFlow 1.3 for OpenWrt](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-for-OpenWRT)
 ### [Dpctl Flow Mod Cases](https://github.com/CPqD/ofsoftswitch13/wiki/Dpctl-Flow-Mod-Cases)
+### [Master's dissertation about implementing OpenFlow 1.3 for the switch](http://www.eecs.qmul.ac.uk/~eleao/publications/SoftSwitch13.pdf)
 
 ## Development Resources
 
