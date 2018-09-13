@@ -13,7 +13,12 @@ This sections gives a brief description of the functionality from the switch com
 
 [Packet Parser](#packet-parser)  
 [NetPDL](#netpdl)  
-[Flow Tables](#flow-tables)
+[Flow Tables](#flow-tables)  
+[Group Table](#group-table)  
+[Meter Table](#meter-table)  
+[Oflib](#oflib)  
+[Secure Channel](#secure-channel)  
+[Dptcl](#dpctl)  
 
 ### Packet Parser
 
@@ -35,13 +40,17 @@ Besides the its main activity, the Packet Parser also performs some checks such 
 [nbee_link/nbee_link.h](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.h)  
 [nbee_link/nbee_link.cpp](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.cpp)
 
-### NetPDL
+***
+
+### NetPDL
 
 NetPDL is a description language that describes how Netbee should parse the protocols. The language uses XML and it is simple to extend from different protocols based on the descriptions currently available.
 
 #### Related Files
 
 [customnetpdl.xml](https://github.com/CPqD/ofsoftswitch13/blob/master/customnetpdl.xml)
+
+***
 
 ### Flow Tables
 
@@ -76,44 +85,54 @@ Some facts about the implementation:
 [udatapath/flow_table.h](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/flow_table.h)  
 [udatapath/flow_table.c](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/flow_table.c)
 
+***
+
 Group table
 -----------
 
-#### Related Files
+#### Related Files
 
 [udatapath/group_entry.h](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/group_entry.h)  
 [udatapath/group_entry.c](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/group_entry.c)  
 [udatapath/group_table.h](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/group_table.h)  
 [udatapath/group_table.c](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/group_table.c)
 
+***
+
 Meter Table
 -----------
 
-#### Related Files
+#### Related Files
 
 [udatapath/meter_entry.h](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/flow_entry.h)  
 [udatapath/meter_entry.c](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/meter_entry.c)  
 [udatapath/meter_table.h](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/meter_table.h)  
 [udatapath/meter_table.c](https://github.com/CPqD/ofsoftswitch13/blob/master/udatapath/meter_table.c)
 
+***
+
 Oflib
 -----
 
-#### Related Files
+#### Related Files
+
+[oflib](https://github.com/CPqD/ofsoftswitch13/tree/master/oflib)
+
+***
 
 Secure Channel
 --------------
 
-#### Related Files
+#### Related Files
 
 [secchan](https://github.com/CPqD/ofsoftswitch13/tree/master/secchan)
+
+***
 
 Dptcl
 -----
 
-#### Related Files
-
-[oflib](https://github.com/CPqD/ofsoftswitch13/tree/master/oflib)
+#### Related Files
 
 [utilities/dpctl.h](https://github.com/CPqD/ofsoftswitch13/blob/master/utilities/dpctl.h)  
 [utilities/dpctl.c](https://github.com/CPqD/ofsoftswitch13/blob/master/utilities/dpctl.c)
