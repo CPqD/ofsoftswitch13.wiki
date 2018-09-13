@@ -4,13 +4,14 @@ The figure below gives a high level overview of the main blocks of an OpenFlow s
 
 ![](images/switcharq.jpg)
 
----
+***
 
 Description of components
 -------------------------
 
 This sections gives a brief description of the functionality from the switch components. It will also present any other relevant activity performed by the components. The last piece of information is about the files where one can find code related to the component.
 
+[Ports](#ports)  
 [Packet Parser](#packet-parser)  
 [NetPDL](#netpdl)  
 [Flow Tables](#flow-tables)  
@@ -19,6 +20,28 @@ This sections gives a brief description of the functionality from the switch com
 [Oflib](#oflib)  
 [Secure Channel](#secure-channel)  
 [Dptcl](#dpctl)  
+
+***
+
+### Ports
+
+OpenFlow ports are the entrance and exit doors for  network packets of the OpenFlow switch pipeline. A software switch instance running on a machine may use their physical or virtual interfaces as port elements. Physical port elements can take control over Ethernet or WiFi interfaces, allowing the creation of real network topologies. Although limited by the speed of the software switch, the possibility to create a low cost testbed enriches the experience of users developing and testing OpenFlow applications.     
+
+Ports functions on the switch are not limited to the task of send and receive packets. There is a set of responsibilities associated with the OpenFlow protocol and the pipeline. Functionalities are:
+
+* OpenFlow enables some level of control over a port behavior. A port modification message permits the configuration of the port state. Ports can be administratively set to drop all received or forwarded packets, forbid the generation of *Packet-in* messages from arriving packets, and brought down. Ports elements should handle these messages and change the port behavior according to the configuration sent.
+
+* OpenFlow Ports keep the current state of the physical link. This information is not configurable by an OpenFlow controller, but the switch should inform the control plane about link state changes. Ports monitor the state of the port link and update the information according to changes.
+
+* Packets encapsulated in a *Packet-in* usually have only the header sent within the message. A buffer stores the packet, while waiting for the controller decision after the *Packet-in*. Ports elements store these packets and resend them for further processing.
+
+* An OpenFlow controller can ask the switch about a port description. The software switch element retrieves information such as current and max operating speeds from the interfaces of the machine and stores it. On a port description request, the element handles the message and sends the required information to the control plane.
+
+* Queues creation are not part of the OpenFlow protocol. However, OpenFlow can configure port queues, created by whichever mechanism, to be associated with a switch port. Ports are responsible for handling queue association and configuration.  
+
+* Ports update port and queue packet counters. 
+
+***
 
 ### Packet Parser
 
