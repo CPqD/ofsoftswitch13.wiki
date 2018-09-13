@@ -22,3 +22,4 @@ Welcome to the BOFUSS wiki!
 ### [Overview of the Switch's Architecture](https://github.com/CPqD/ofsoftswitch13/wiki/Overview-of-the-Switch's-Architecture)
 ### [Adding New OpenFlow messages](https://github.com/CPqD/ofsoftswitch13/wiki/Adding-New-OpenFlow-Messages)
 ### [Adding a New Match Field](https://github.com/CPqD/ofsoftswitch13/wiki/Adding-a-New-Match-Field)
+### [Implementation Details - (Verbose)](https://github.com/CPqD/ofsoftswitch13/wiki/OpenFlow-1.3-Implementation-Details)
