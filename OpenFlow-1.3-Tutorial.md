@@ -1,6 +1,6 @@
 Welcome to the OpenFlow-1.3 Tutorial!
 
-This tutorial is inspired by the [OpenFlow 1.0 Tutorial] (http://www.openflow.org/wk/index.php/OpenFlow_Tutorial) and is a basic guide to start a practical experience with the OpenFlow 1.3 version. 
+This tutorial is inspired by the old OpenFlow 1.0 Tutorial and is a basic guide to start a practical experience with the OpenFlow 1.3 version. 
 
 At the end you should be able to:
 - Install and view flows with dpctl utility.
