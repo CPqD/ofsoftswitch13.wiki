@@ -100,7 +100,7 @@ In the example, the switch listens in the TCP port 6654. The secure channel will
 
 Mininet support the OpenFlow 1.0 userspace switch from Stanford. Since BOFUSS is basically an upgraded version of that switch, to use it in Mininet you just need to have the switch installed and use the --switch user option.
 
-Moreover, you can also install the switch along with Mininet. If you follow the commands bellow, the installation should be quick, clean and painless :-)
+Moreover, you can also install the switch along with Mininet. If you follow the commands below, the installation should be quick, clean and painless :-)
 
 ```bash
 cd  $HOME/
