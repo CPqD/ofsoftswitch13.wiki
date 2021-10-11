@@ -183,7 +183,7 @@ case OFI_OXM_OF_TCP_FLAGS_W:{
 
 ## Extracting the TCP flags from the packet
 
-The last required step is to extract the parsed field from Netbee. In the file [nbee_link/nbee_link.ccp](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.cpp), look for the code that gets the TCP_SRC and TCP_DST fields
+The last required step is to extract the parsed field from Netbee. In the file [nbee_link/nbee_link.cpp](https://github.com/CPqD/ofsoftswitch13/blob/master/nbee_link/nbee_link.cpp), look for the code that gets the TCP_SRC and TCP_DST fields
 
 ```C
 if (protocol_Name.compare("tcp") == 0 && pkt_proto->tcp == NULL){
@@ -197,7 +197,7 @@ if (protocol_Name.compare("tcp") == 0 && pkt_proto->tcp == NULL){
     nblink_extract_proto_fields(pktin, field, pktout, OXM_OF_TCP_FLAGS);
 }
 
-The flags will come with the header lenght and the reserved bits, so you need to turn off these bits in the function *nblink_extract_proto_fields*
+The flags will come with the header length and the reserved bits, so you need to turn off these bits in the function *nblink_extract_proto_fields*
 
 ```C
 if (field->Mask != NULL)
