@@ -8,7 +8,7 @@ For access to network devices, the ofdatapath program must normally run as root.
 
 The following method is also supported, but its use would be unusual because ofdatapath  and  ofprotocol  should  run  on  the  same machine:
 
-* **ptcp:[port]**: Listens for TCP connections from remote OpenFlow switches on port (default: 975).
+* **ptcp:[port]**: Listens for TCP connections from remote OpenFlow switches on port (default: 6653).
 
 ### OPTIONS
 
